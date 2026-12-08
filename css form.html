@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<head>
+
+    <style>
+
+
+
+
+       * {
+        box-sizing: border-box;
+    }
+
+body {
+  color: #1f2333;
+
+  background-color: #f7f7fb;  
+  font-family: "Segoe UI", Arial, sans-serif;
+
+
+  line-height: 1.6;
+  margin: 0;
+  padding: 2rem;
+}
+
+h3 {
+  background: #1e1b5e;
+  color: #fff;
+ 
+  font-size: 2.5rem;
+
+text-align: center;
+padding: 1.5rem;
+  
+  max-width: 700px;
+  margin: 0 auto 0.5rem;
+  
+  border-radius: 12px;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+h3 + p {
+    color: #555;
+text-align: center;
+
+
+  margin-bottom: 2rem;
+
+}
+
+form {
+  max-width: 700px;
+  
+  margin: 0 auto;
+}
+
+form > p {
+
+  text-align: center;
+  
+  font-weight: 600;
+
+}
+
+fieldset {
+  background: #fff;
+  border: 1px solid #e3e3ee;
+
+  padding: 1.5rem;
+
+
+}
+
+
+
+    </style>
+</head>
+<body>
+
+<h3>Employee Registration</h3>
+
+<p>Please complete the form to register a new employee.</p>
+
+<form>
+
+<fieldset> <legend>Personal Information</legend>
+
+<p> <label>First Name*</label><br> <input type="text" name="firstName" required> </p>
+
+<p> <label>Last Name*</label><br> <input type="text" name="lastName" required> </p>
+
+
+<p> <label>Date of Birth*</label><br> <input type="date" name="dob" required> </p>
+
+<p>
+Gender *<br><br> <input type="radio" name="gender" required> <label>Male</label> <input type="radio" name="gender" > <label >Female</label> <input type="radio" name="gender"> <label>Other</label>
+</p>
+</fieldset>
+
+<br>
+
+
+<fieldset>
+<legend>Contact Information</legend>
+
+<p> <label>Email Address*</label><br> <input type="email" name="email" required> </p>
+
+<p> <label>Mobile Number*</label><br> <input type="tel" name="mobile" placeholder="10-digit number" pattern="[0-9]{10}" required> </p>
+
+<p> <label>Address</label><br> <textarea rows="3" cols="40"></textarea>
+</p>
+
+<p> <label>City</label><br> <input type="text" name="city"> </p>
+
+<p> <label>Postal Code</label><br><input type="text" name="postal" placeholder="6-digit PIN" pattern="[0-9]{6}">
+</p>
+</fieldset>
+
+<br>
+
+<fieldset>
+<legend>Employment Information</legend>
+
+
+<p>
+<label>Employee ID*</label><br>
+<input type="text" name="empId" required>
+</p>
+
+<p>
+<label>Department*</label><br>
+<select name="department" required>
+<option value="">-- Select Department --</option>
+<option>Engineering</option>
+
+<option>Human Resources</option>
+
+<option>Finance</option>
+
+<option>Marketing</option>
+
+<option>Sales</option>
+
+<option>Operations</option>
+
+</select>
+</p>
+
+<p>
+<label>Designation*</label><br>
+<input type="text" name="designation" required>
+</p>
+
+<p>
+<label>Date of Joining*</label><br>
+<input type="date" name="doj" required>
+</p>
+
+<p>
+<label>Annual Salary</label><br>
+<input type="number" name="salary" min="0">
+</p>
+
+<p>
+<label>Employment Type*</label><br>
+<select name="empType" required>
+<option value="">-- Select Type --</option>
+
+<option>Full-time</option>
+
+<option>Part-time</option>
+
+<option>Contract</option>
+
+<option>Intern</option>
+
+</select>
+</p>
+</fieldset>
+
+<br>
+
+<fieldset>
+<legend>Additional Details</legend>
+
+<p>
+<label>Upload Employee Photo</label><br>
+<input type="file" name="photo" accept="image/*"><br>
+<small>Choose an image file.</small>
+</p>
+
+<p>
+<label>Preferred ID Card Colour</label><br>
+<input type="color" name="color" value="#0000ff">
+</p>
+
+<p>
+<label>Years of Experience: <span id="expValue">2</span></label><br>
+<input type="range" name="experience" min="0" max="30" value="2"
+oninput="document.getElementById('expValue').textContent = this.value">
+</p>
+
+<p>
+Skills<br>
+<input type="checkbox" name="skills"> <label>Java</label>
+
+<input type="checkbox" name="skills"> <label>Python</label>
+
+<input type="checkbox" name="skills"> <label>React</label>
+<input type="checkbox" name="skills"> <label>SQL</label>
+
+<input type="checkbox" name="skills"> <label>Cloud</label>
+</p>
+</fieldset>
+
+<p><input type="checkbox" name="confirm" required> <label>I confirm that the information provided is correct.*</label> </p>
+
+<p>
+<button type="reset">Clear Form</button> <button type="submit">Register Employee</button>
+</p>
+
+</form>
+
+</body>
+</html>
