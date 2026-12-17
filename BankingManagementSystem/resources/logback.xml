@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- save all log messages to the file logs/banking.log -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>logs/banking.log</file>
+        <encoder>
+            <!-- example line: 2026-12-16 14:05:12 INFO Deposit of 500.0 to account 123456789012 -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %level %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- log INFO, WARN and ERROR messages -->
+    <root level="INFO">
+        <appender-ref ref="FILE" />
+    </root>
+
+</configuration>

@@ -1,0 +1,9 @@
+# compiled files and build output
+bin/
+target/
+
+# log files
+logs/
+
+# database password - never upload this
+resources/db.properties
