@@ -28,6 +28,7 @@ You are a Java developer writing JUnit 5 tests for a simple Java 17 banking mana
 
 --------------------------------------------------------------
 
+
 File: schema.sql
 
 What it checks: the MySQL database design for code smells
