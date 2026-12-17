@@ -25,3 +25,13 @@ What it tests: BankingOperations.java
 Prompt:
 
 You are a Java developer writing JUnit 5 tests for a simple Java 17 banking management system app. Write tests on the BankingOperations class which has two methods use streams: filtertransactions() keeps only one type of transaction (like DEPOSIT or TRANSFER), and gettransactionsummary() adds up the total amount for each type. Write a test class called BankingOpsTest that tests only these two methods, using a small list of made-up transactions. Check that filtering by each type works, that an empty filter returns everything, the totals are correct, and that an empty list works. Keep the tests simple and easy to read, one check per test, clear test names and short comments.
+
+--------------------------------------------------------------
+
+File: schema.sql
+
+What it checks: the MySQL database design for code smells
+
+Prompt:
+
+You are a Java/SQL developer reviewing the MySQL schema for a banking management system app. The schema creates a database with three tables: customers, accounts, transactions. Check the schema for code smells and design problems, such as wrong data types, missing primary or foreign keys, column sizes that don't match the data the app stores. Keep the explanation simple and beginner friendly, list each issue in one line, and suggest a fix for each one. Make the code cleaner and more easily readable if possible.
