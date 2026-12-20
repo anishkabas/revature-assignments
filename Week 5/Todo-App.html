@@ -1,0 +1,170 @@
+<!--
+event handling, event listeners
+display message based on event listene
+-->
+
+
+<!DOCTYPE html>
+
+<head>
+
+    <style>
+        #hiddenform {}
+
+
+        #submit {}
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+    <h1>To-Do App</h1>
+
+    <h3>List of tasks: </h3>
+
+    <p id="taskList"></p>
+
+
+    <form id="hiddenform">
+
+        <label for="taskadded">Task: </label>
+        <input type="text" id="taskadded"><br><br>
+
+        <p id="maybeLimit"></p>
+
+
+    </form>
+
+
+
+    <button id="submit">Submit</button><br><br>
+    <button id="complete">Mark Selected Tasks as Completed</button><br><br>
+
+    <button id="delete">Delete Selected Tasks</button><br><br>
+
+
+
+
+    <script>
+
+
+        const hidForm = document.getElementById("hiddenform");
+        const submit = document.getElementById("submit");
+        const taskAdd = document.getElementById("taskadded");
+        let count = 1;
+
+
+        submit.addEventListener("click", addTheTask);
+
+        document.getElementById("complete").addEventListener("click", completeTask);
+        document.getElementById("delete").addEventListener("click", deleteTheTask);
+
+
+
+        let taskList = [];
+
+
+
+        function addTheTask() {
+
+            const getVal = taskAdd.value;
+
+
+            if (getVal.length > 25) {
+
+                document.getElementById("maybeLimit").innerHTML = "Length must not be greater than 25.";
+
+
+            } else {
+
+
+                const box = document.createElement("input");
+                box.type = "checkbox";
+                box.id = "box" + count;
+                count++;
+
+                const label = document.createElement("label");
+                label.htmlFor = box.id;
+
+                taskList.push(getVal);
+
+                label.textContent = getVal;
+
+                document.getElementById("taskList").append(box, label, document.createElement("br"));
+
+                document.getElementById("maybeLimit").innerHTML = "";
+
+                taskAdd.value = "";
+
+            }
+
+
+
+        }
+
+        function completeTask() {
+
+            const checked = document.querySelectorAll("#taskList input:checked");
+
+
+            checked.forEach(box => {
+
+                const label = box.nextElementSibling;
+
+                label.style.textDecoration = "line-through";
+
+                box.checked = false;
+
+
+
+            });
+
+
+        }
+
+        function deleteTheTask() {
+
+            const checked = document.querySelectorAll("#taskList input:checked");
+
+
+            checked.forEach(box => {
+
+                const label = box.nextElementSibling;
+
+
+                taskList.splice(taskList.indexOf(label.textContent), 1);
+
+
+                label.nextElementSibling.remove();
+
+
+                label.remove();
+                box.remove();
+
+
+
+            });
+
+
+        }
+
+
+        taskAdd.addEventListener("input", function  () {
+            document.getElementById("maybeLimit").innerHTML = 25 - taskAdd.value.length+" chars left";
+        });
+
+
+
+
+    </script>
+
+
+</body>
+
+
+
+</html>
