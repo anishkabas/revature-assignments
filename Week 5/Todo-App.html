@@ -9,10 +9,49 @@ display message based on event listene
 <head>
 
     <style>
-        #hiddenform {}
+        #submit {
+
+            color: green;
+            background-color: lightgreen;
+
+        }
 
 
-        #submit {}
+        #complete {
+
+            color: darkgoldenrod;
+            background-color: lightyellow;
+
+
+        }
+
+
+        #delete {
+
+            color: darkred;
+            background-color: lightcoral;
+
+
+        }
+
+        button {
+            border-radius: 4px;
+        }
+
+
+        h3 {
+            color: #333;
+            border-bottom: 2px solid blue;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: purple;
+            margin-bottom: 20px;
+        }
     </style>
 
 </head>
@@ -153,8 +192,8 @@ display message based on event listene
         }
 
 
-        taskAdd.addEventListener("input", function  () {
-            document.getElementById("maybeLimit").innerHTML = 25 - taskAdd.value.length+" chars left";
+        taskAdd.addEventListener("input", function () {
+            document.getElementById("maybeLimit").innerHTML = 25 - taskAdd.value.length + " chars left";
         });
 
 
